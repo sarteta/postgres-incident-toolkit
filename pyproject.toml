@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "postgres-incident-toolkit"
+version = "0.1.0"
+description = "CLI for production Postgres incident response. Detects long queries, lock waits, replication lag, connection saturation. Read-only by design."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Santiago Arteta", email = "santiagoarteta@gmail.com"}]
+keywords = ["postgres", "postgresql", "dba", "sre", "devops", "incident-response", "monitoring"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "psycopg[binary]>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://github.com/sarteta/postgres-incident-toolkit"
+Repository = "https://github.com/sarteta/postgres-incident-toolkit"
+
+[project.scripts]
+pgincident = "pg_incident_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
