@@ -1,8 +1,10 @@
 # postgres-incident-toolkit
 
+[![tests](https://github.com/sarteta/postgres-incident-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/sarteta/postgres-incident-toolkit/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+
 CLI for production Postgres incident response. When something is on
-fire at 3am — replication lagging, queries piling up, locks
-deadlocked, bloat eating disk — this tool gives you a structured
+fire at 3am -- replication lagging, queries piling up, locks
+deadlocked, bloat eating disk -- this tool gives you a structured
 report in 30 seconds instead of 30 minutes of `psql` typing.
 
 Read-only by construction. No `DROP`, `KILL`, `VACUUM` from this
@@ -54,20 +56,20 @@ pgincident scan \
 Output excerpt:
 
 ```markdown
-# Postgres incident report — 2026-05-06 14:32 UTC
+# Postgres incident report -- 2026-05-06 14:32 UTC
 
 - DB: db-prod (PostgreSQL 16.4)
 - Detectors run: 7
 - Findings: 3 critical · 4 warning · 0 info
 
-## CRITICAL — Replication lag (standby-1)
+## CRITICAL -- Replication lag (standby-1)
 - Lag: 487 seconds (threshold: 60)
 - Last WAL replay: 2026-05-06 14:24 UTC
 - Standby last seen: 2026-05-06 14:32 UTC
 - Likely root cause: long-running query on primary blocking WAL replay
-- See finding `long_queries` below — query running 12 min on `app_db`.
+- See finding `long_queries` below -- query running 12 min on `app_db`.
 
-## CRITICAL — Long query
+## CRITICAL -- Long query
 - pid: 187234
 - duration: 12 min
 - query: SELECT * FROM events WHERE ts > $1 ORDER BY ts; (no index)
@@ -87,7 +89,7 @@ Cursor) can run them mid-conversation:
 
 [claude calls long_queries + replication_lag + lock_waits]
 
-Yes — replication lag at 487s on standby-1.
+Yes -- replication lag at 487s on standby-1.
 Root cause: a 12-minute query on the primary holding xmin.
 Query: SELECT * FROM events WHERE ts > $1 ORDER BY ts;
 Recommend: kill pid 187234, then add an index on events(ts).
@@ -98,14 +100,14 @@ Recommend: kill pid 187234, then add an index on events(ts).
 | Concern | How this tool handles it |
 |---|---|
 | Will this tool kill anything? | No. Tools start with `list_*` / `top_*` / `summarize_*`. There is no `kill_pid_tool`. By design. |
-| Will it lock anything? | No. All queries hit `pg_stat_*` views and `pg_class` — no user tables, no shared locks. |
+| Will it lock anything? | No. All queries hit `pg_stat_*` views and `pg_class` -- no user tables, no shared locks. |
 | What permissions does the role need? | `pg_monitor` is enough. Or grant SELECT on `pg_stat_activity`, `pg_stat_replication`, `pg_locks`, `pg_class`, `pg_index`, `pg_stat_user_indexes`. |
-| Does it work on managed Postgres? | Yes — RDS, Aurora, Cloud SQL. Some bloat estimates are approximate without `pgstattuple` (extension). |
+| Does it work on managed Postgres? | Yes -- RDS, Aurora, Cloud SQL. Some bloat estimates are approximate without `pgstattuple` (extension). |
 
 ## Related
 
-- [`postgres-production-playbook`](https://github.com/sarteta/postgres-production-playbook) — diagnostic SQL queries indexed by symptom
-- [`mcp-postgres-doctor`](https://github.com/sarteta/mcp-postgres-doctor) — the same detectors as MCP tools for AI agents
+- [`postgres-production-playbook`](https://github.com/sarteta/postgres-production-playbook) -- diagnostic SQL queries indexed by symptom
+- [`mcp-postgres-doctor`](https://github.com/sarteta/mcp-postgres-doctor) -- the same detectors as MCP tools for AI agents
 
 ## License
 
